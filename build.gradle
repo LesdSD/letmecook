@@ -1,0 +1,48 @@
+plugins {
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+javafx {
+    version = "22.0.1"
+    modules = ['javafx.controls', 'javafx.fxml']
+}
+
+group = 'vn.vku.gic.huy'
+version = '0.1.0'
+application {
+    mainClass = 'vn.vku.gic.huy.letmecook.Main'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.apache.logging.log4j:log4j-api:2.26.0'
+    implementation 'org.apache.logging.log4j:log4j-core:2.26.0'
+}
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'vn.vku.gic.huy.letmecook.Main'
+        )
+    }
+    from {
+        configurations.compileClasspath.collect { it.isDirectory() ?
+it : zipTree(it) }
+        configurations.runtimeClasspath.collect { it.isDirectory() ?
+it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+run {
+    standardInput = System.in
+}
